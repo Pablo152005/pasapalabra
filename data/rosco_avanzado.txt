@@ -1,0 +1,26 @@
+A;La madre de mi madre;abuela
+B;Lo uso para escribir;bolígrafo
+C;Mueble en el que duermo;cama
+D;El último día de la semana;domingo
+E;El primer mes del año;enero
+F;Contrario de hermoso;feo
+G;Las necesito si no consigo ver bien;gafas
+H;Sinónimo de cuarto en el sentido de parte de una casa;habitación
+I;País donde nació William Shakespeare;Inglaterra
+J;Quiere decir unido pero también cerca;junto
+K;Medida que corresponde a mil litros;kilolitros
+L;Si el pelo no es rizado es;liso
+M;El tercer día de la semana;miércoles
+N;Mueble que uso para guardar la comida y mantenerla fría;nevera
+O;Están en la cara y me sirven para ver;ojos
+P;El hombre y la mujer que me dieron la vida;padres
+Q;Sinónimo de amar;querer
+R;Lo uso para calentar la casa;radiador
+S;El padre de mi marido;suegro
+T;El hermano de mi padre;tío
+U;Contrario de separación;unión
+V;Contrario de ir;volver
+W;La palabra inglesa para indicar el fin de semana;weekend
+X;Raro o singular;extraño
+Y;Pronombre personal sujeto de primera persona;yo
+Z;Lugar donde puedo ver a los animales;zoo

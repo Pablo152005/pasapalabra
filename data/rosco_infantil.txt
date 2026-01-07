@@ -1,0 +1,26 @@
+A;En España suelen ser dos y van detrás del nombre;apellidos
+B;Otra manera de decir bello;bonito
+C;El hermano de mi mujer;cuñado
+D;El mes en que se celebra la Navidad;diciembre
+E;Como aquel y este pero cerca de quien escucha;ese
+F;Contrario de feliz;infeliz
+G;Así es un chico que hace reír;gracioso
+H;Cumplir una acción;hacer
+I;Contrario de estúpido;inteligente
+J;El que estamos haciendo es uno;juego
+K;Medida que corresponde a mil metros;kilómetro
+L;Contrario de corto;largo
+M;El quinto mes del año;mayo
+N;Después de la tarde;noche
+O;Si el pronombre que corresponde a nosotros es nos el que corresponde a vosotros es;os
+P;Más pequeño que una ciudad;pueblo
+Q;Después del catorce;quince
+R;Habitante de Rumanía;rumano
+S;El mueble para sentarse a la mesa;silla
+T;Sinónimo de poseer;tener
+U;Lugar donde estudio después del colegio;universidad
+V;Estación después de la primavera;verano
+W;En Internet sigue a la palabra sitio;web
+X;Instrumento musical de percusión que se toca con dos baquetas;xilófono
+Y;La conjunción que une palabras o cláusulas en concepto afirmativo;y
+Z;El nombre de un animal y de un famoso héroe;zorro

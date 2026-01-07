@@ -1,0 +1,26 @@
+A;País cuya capital es Buenos Aires;Argentina
+B;Animal que vive en granjas;Burro
+C;Lenguaje de programación muy usado en sistemas;C
+D;País cuya capital es Copenhague;Dinamarca
+E;Animal grande con trompa;Elefante
+F;País cuya capital es París;Francia
+G;Sistema de control de versiones;Git
+H;Lugar donde se vive;Hogar
+I;País cuya capital es Roma;Italia
+J;Lenguaje de programación orientado a objetos;Java
+K;Animal de Australia;Koala
+L;Sistema operativo libre;Linux
+M;Capital de España;Madrid
+N;Tecnología usada en redes;NAT
+O;Capital de Noruega;Oslo
+P;Lenguaje de programación muy usado en ciencia;Python
+Q;Alimento hecho con leche;Queso
+R;Animal pequeño;Ratón
+S;Lenguaje de consultas de bases de datos;SQL
+T;Planeta donde vivimos;Tierra
+U;País cuya capital es Montevideo;Uruguay
+V;Ciudad famosa por sus canales;Venecia
+W;Red inalámbrica;WiFi
+X;Instrumento musical de láminas;Xilófono
+Y;Postre hecho con leche fermentada;Yogur
+Z;Animal con rayas;Zebra

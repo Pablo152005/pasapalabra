@@ -1,0 +1,27 @@
+A;Lo pagas cuando alquilas;alquiler
+B;Lugar donde te lavas que no es la ducha;bañera
+C;Contrario de oscuro;claro
+D;Sinónimo de luego;después
+E;Lo dices cuando alguien se presenta;encantado
+F;El segundo mes del año;febrero
+G;Sinónimo de lindo;guapo
+H;Cada una de las 24 partes en que se divide el día solar;hora
+I;Contrario de derecha;izquierda
+J;Parte de la casa donde se cultivan plantas;jardín
+K;Medida que corresponde a mil gramos;kilo
+L;El primer día de la semana;lunes
+M;Si yo soy el marido de Blanca Blanca es mi;mujer
+N;El chico con el que estoy saliendo pero que todavía no es mi marido;novio
+Ñ;Todavía no es un adolescente;niño
+O;La estación que transcurre entre el verano y el invierno;otoño
+P;La abro para entrar en casa;puerta
+Q;Cuánto es cien por cinco;quinientos
+R;Sirve para medir el tiempo;reloj
+S;Brilla en el cielo de día;sol
+T;Contrario de llevar;traer
+U;Solo en su especie;único
+V;La abro cuando estoy en una habitación pero no es una puerta;ventana
+W;Bebida alcohólica originaria de Escocia;whisky
+X;Instrumento musical de percusión;xilófono
+Y;El marido de mi hija;yerno
+Z;Sinónimo de área;zona
