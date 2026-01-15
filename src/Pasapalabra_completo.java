@@ -4,38 +4,17 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Random;
 import java.util.Scanner;
-/**
- * Juego de Pasapalabra en consola del VScode
- *
- * Los requisitos que te voy a pedir son:
- * - Registro de usuario (nombre, edad, correo).
- * - Lectura de preguntas desde fichero según nivel (formato: Letra;Pregunta;Respuesta).
- * - Selección aleatoria de una pregunta por letra si hay varias en el fichero.
- * - Juego A-Z con opción "Pasapalabra".
- * - Estados por letra: 0 no planteada, 1 acertada, 2 fallada, 3 pasapalabra.
- * - Segunda vuelta opcional con las letras pendientes.
- * - Guardado del resultado en marcadorUsuario.txt con el formato: correo;Aciertos;Fallos;Pasapalabras;Nivel;
- * - No se usan estructuras no vistas (no ArrayList, no HashMap...). Solo arrays, matriz, Strings y tipos básicos.
- */
-public class Pasapalabra {
-    /**
-     * Esto lee el fichero que indica (formato Letra;Pregunta;Respuesta).
-     * Devuelve una matriz de 26 filas y 4 columnas:
-     * [i][0] letra
-     * [i][1] pregunta
-     * [i][2] respuesta
-     * [i][3] estado (0 no planteada, 1 acertada, 2 fallada, 3 pasapalabra), esto se guarda como String
-     * @param nombreFichero ruta del fichero a leer
-     * @return matriz 26x4 con el rosco preparado
-     */
+
+public class Pasapalabra_completo {
     public static String[][] cargarDatos(String nombreFichero) {
         int totalLineas = contarLineas(nombreFichero);
         if (totalLineas < 0) { // -1 = no existe / no se pudo abrir
             System.out.println("No se pudo abrir el fichero: " + nombreFichero);
             return null;
-}
-// Si totalLineas == 0, no devolvemos null todavía: puede haber líneas vacías o con formato raro.
-// Seguimos y después validamos.
+        }
+        // Si totalLineas es 0, no devolvemos null todavía: puede haber líneas vacías o con formato raro.
+        // Seguimos y después validamos.
+
         // Guardamos todas las entradas del fichero en arrays simples (sin colecciones)
         String[] letras = new String[totalLineas];
         String[] preguntas = new String[totalLineas];
@@ -116,23 +95,12 @@ public class Pasapalabra {
 
         return rosco;
     }
-    /**
-     * Guarda el resultado final en el fichero marcadorUsuario.txt con el formato:
-     * correoUsuario;Aciertos;Fallos;Pasapalabras;Nivel;
-     *
-     * @param nombreFichero ruta del fichero donde se guardan partidas
-     * @param correoUsuario correo del usuario
-     * @param aciertos número de aciertos
-     * @param fallos número de fallos
-     * @param pasapalabras número de pasapalabras (pendientes al finalizar)
-     * @param nivel nivel de dificultad elegido
-     */
     public static void guardarDatosPartida(String nombreFichero, String correoUsuario,
-                                          int aciertos, int fallos, int pasapalabras, String nivel) {
+                                           int aciertos, int fallos, int pasapalabras, String nivel) {
         FileWriter fw = null;
+        String ficheroMarcador = resolverRuta(nombreFichero);
         try {
-            // append=true para ir acumulando partidas
-            fw = new FileWriter(nombreFichero, true);
+            fw = new FileWriter(ficheroMarcador, true);
             fw.write(correoUsuario + ";" + aciertos + ";" + fallos + ";" + pasapalabras + ";" + nivel + ";\n");
         } catch (IOException e) {
             System.out.println("Error al escribir en el marcador: " + e.getMessage());
@@ -143,12 +111,8 @@ public class Pasapalabra {
         }
     }
 
-
     //  MAIN: LÓGICA DEL JUEGO
-    /**
-     * Método principal: registro, elección de nivel, carga del rosco, juego y guardado final.
-     * @param args argumentos (no se usan)
-     */
+
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
 
@@ -174,7 +138,7 @@ public class Pasapalabra {
             }
 
             if (opcion == 2) {
-                mostrarEstadisticas("data/marcadorUsuario.txt", correo);
+                mostrarEstadisticas(resolverRuta(".../data/marcadorUsuario.txt"), correo);
                 continue;
             }
 
@@ -214,23 +178,14 @@ public class Pasapalabra {
             System.out.println("Fallos: " + fallos);
             System.out.println("Pasapalabras (pendientes): " + pasapalabras);
 
-            guardarDatosPartida("data/marcadorUsuario.txt", correo, aciertos, fallos, pasapalabras, nivel);
-            System.out.println("Partida guardada en data/marcadorUsuario.txt");
+            guardarDatosPartida(".../data/marcadorUsuario.txt", correo, aciertos, fallos, pasapalabras, nivel);
+            System.out.println("Partida guardada en .../data/marcadorUsuario.txt");
         }
 
         teclado.close();
     }
 
-
     //  JUEGO DEL ROSCO
-    /**
-     * Juega el rosco:
-     * - Primera vuelta A-Z
-     * - Luego pregunta si quiere seguir hasta completar (pendientes: estado 0 o 3)
-     *
-     * @param teclado scanner de entrada
-     * @param rosco matriz 26x4 del juego
-     */
     private static void jugarRosco(Scanner teclado, String[][] rosco) {
         System.out.println("\nArrancamos. Si no sabes, escribe: Pasapalabra");
 
@@ -258,18 +213,6 @@ public class Pasapalabra {
         }
     }
 
-    /**
-     * Le planteamos una pregunta y actualiza el estado:
-     * 1 si acierta
-     * 2 si falla
-     * 3 si dice "Pasapalabra"
-     *
-     * La comparación de respuestas ignora mayúsculas/minúsculas.
-     *
-     * @param teclado scanner de entrada
-     * @param rosco matriz 26x4
-     * @param i índice de la letra (0..25)
-     */
     private static void preguntarLetra(Scanner teclado, String[][] rosco, int i) {
         String letra = rosco[i][0];
         String pregunta = rosco[i][1];
@@ -285,13 +228,6 @@ public class Pasapalabra {
             return;
         }
 
-        // Si por cualquier razón no hay respuesta correcta, cuenta como fallo
-        if (correcta == null || correcta.trim().isEmpty()) {
-            rosco[i][3] = "2";
-            System.out.println("→ Fallo (no hay respuesta definida en el fichero).");
-            return;
-        }
-
         if (respuesta.equalsIgnoreCase(correcta.trim())) {
             rosco[i][3] = "1";
             System.out.println("→ Bien, correcto.");
@@ -301,13 +237,6 @@ public class Pasapalabra {
         }
     }
 
-    /**
-     * Indica si aún quedan letras por responder.
-     * Pendiente = estado 0 o 3.
-     *
-     * @param rosco matriz del juego
-     * @return true si hay pendientes
-     */
     private static boolean hayPendientes(String[][] rosco) {
         for (int i = 0; i < 26; i++) {
             if ("0".equals(rosco[i][3]) || "3".equals(rosco[i][3])) return true;
@@ -315,22 +244,11 @@ public class Pasapalabra {
         return false;
     }
 
-
-    //  ESTADÍSTICAS 
-    /**
-     * Muestra estadísticas básicas del usuario por correo:
-     * - lista de partidas guardadas
-     * - número de partidas
-     * - media de aciertos
-     * - mejor marca
-     *
-     * @param ficheroMarcador ruta del marcador
-     * @param correo correo del usuario
-     */
+    //  ESTADÍSTICAS
     private static void mostrarEstadisticas(String ficheroMarcador, String correo) {
         File f = new File(ficheroMarcador);
         if (!f.exists()) {
-            System.out.println("Aún no existe el marcador (data/marcadorUsuario.txt). Juega una partida primero.");
+            System.out.println("Aún no existe el marcador (.../data/marcadorUsuario.txt). Juega una partida primero.");
             return;
         }
 
@@ -388,29 +306,16 @@ public class Pasapalabra {
         catch (Exception e) { return 0; }
     }
 
-
     //  UTILIDADES DE ENTRADA
-    /**
-     * Lee un string no vacío.
-     * @param teclado scanner
-     * @param msg mensaje
-     * @return texto no vacío
-     */
     private static String leerNoVacio(Scanner teclado, String msg) {
         while (true) {
             System.out.print(msg);
-            String s = teclado.nextLine().trim();
+            String s = teclado.nextLine();
             if (!s.isEmpty()) return s;
             System.out.println("No puede estar vacío.");
         }
     }
 
-    /**
-     * Lee una edad válida (>= 0).
-     * @param teclado scanner
-     * @param msg mensaje
-     * @return edad
-     */
     private static int leerEdad(Scanner teclado, String msg) {
         while (true) {
             System.out.print(msg);
@@ -423,12 +328,6 @@ public class Pasapalabra {
         }
     }
 
-    /**
-     * Lee un correo con validación simple.
-     * @param teclado scanner
-     * @param msg mensaje
-     * @return correo válido
-     */
     private static String leerEmail(Scanner teclado, String msg) {
         while (true) {
             System.out.print(msg);
@@ -438,11 +337,6 @@ public class Pasapalabra {
         }
     }
 
-    /**
-     * Validación simple de correo (sin regex) para mantenerlo fácil.
-     * @param correo correo a validar
-     * @return true si parece válido
-     */
     private static boolean esEmailValidoSimple(String correo) {
         if (correo == null) return false;
         correo = correo.trim();
@@ -459,14 +353,6 @@ public class Pasapalabra {
         return true;
     }
 
-    /**
-     * Lee una opción numérica entre min y max.
-     * @param teclado scanner
-     * @param msg mensaje
-     * @param min mínimo
-     * @param max máximo
-     * @return opción válida
-     */
     private static int leerOpcion(Scanner teclado, String msg, int min, int max) {
         while (true) {
             System.out.print(msg);
@@ -479,11 +365,6 @@ public class Pasapalabra {
         }
     }
 
-    /**
-     * Permite elegir nivel de dificultad.
-     * @param teclado scanner
-     * @return nivel ("infantil", "facil", "medio", "avanzado")
-     */
     private static String elegirNivel(Scanner teclado) {
         System.out.println("\nDificultad disponible:");
         System.out.println("1) infantil");
@@ -498,24 +379,13 @@ public class Pasapalabra {
         return "avanzado";
     }
 
-    /**
-     * Devuelve la ruta del fichero según el nivel.
-     * Ojo: aquí está ajustado a la carpeta data/.
-     *
-     * @param nivel nivel elegido
-     * @return ruta del fichero
-     */
     private static String ficheroPorNivel(String nivel) {
-    if (nivel.equalsIgnoreCase("infantil")) return resolverRuta("data/rosco_infantil.txt");
-    if (nivel.equalsIgnoreCase("facil")) return resolverRuta("data/rosco_facil.txt");
-    if (nivel.equalsIgnoreCase("medio")) return resolverRuta("data/rosco_medio.txt");
-    return resolverRuta("data/rosco_avanzado.txt");
-}
-    /**
-     * Cuenta líneas del fichero.
-     * @param nombreFichero ruta del fichero
-     * @return número de líneas o -1 si no existe
-     */
+        if (nivel.equalsIgnoreCase("infantil")) return resolverRuta("data/rosco_infantil.txt");
+        if (nivel.equalsIgnoreCase("facil")) return resolverRuta("data/rosco_facil.txt");
+        if (nivel.equalsIgnoreCase("medio")) return resolverRuta("data/rosco_medio.txt");
+        return resolverRuta("data/rosco_avanzado.txt");
+    }
+
     private static int contarLineas(String nombreFichero) {
         Scanner sc = null;
         int c = 0;
@@ -531,24 +401,99 @@ public class Pasapalabra {
             if (sc != null) sc.close();
         }
         return c;
+    }
 
-//  UTILIDADES PARA RUTAS
-private static String rutaValida(String ruta) {
-    File f = new File(ruta);
-    if (f.exists() && f.isFile()) return ruta;
-    return null;
+    //  UTILIDADES PARA RUTAS
+    private static String rutaValida(String ruta) {
+        try {
+            File f = new File(ruta);
+            if (f.exists() && f.isFile()) {
+                return f.getCanonicalPath();
+            }
+        } catch (Exception e) {
+        }
+        return null;
+    }
+
+    private static String resolverRuta(String ruta) {
+        // 1) Si ya es válida tal cual (relativa o absoluta), listo
+        String ok = rutaValida(ruta);
+        if (ok != null) return ok;
+
+        // 2) Probar desde el directorio actual de ejecución (cwd)
+        String base = System.getProperty("user.dir");
+        if (base != null) {
+            ok = rutaValida(base + File.separator + ruta);
+            if (ok != null) return ok;
+
+            // 3) Subir varios niveles y probar la ruta (por si el cwd no es el esperado)
+            File dir = new File(base);
+            for (int i = 0; i < 8 && dir != null; i++) {
+                dir = dir.getParentFile();
+                if (dir == null) break;
+
+                ok = rutaValida(dir.getPath() + File.separator + ruta);
+                if (ok != null) return ok;
+            }
+
+            // 4) Plan B: buscar el archivo por nombre en carpetas cercanas
+            String encontrado = buscarPorNombreDesde(base, nombreArchivo(ruta), 5);
+            if (encontrado != null) return encontrado;
+        }
+
+        // Si no se encuentra, devolver la original (y cargarDatos ya avisará)
+        return ruta;
+    }
+     static String nombreArchivo(String ruta) {
+        if (ruta == null) return null;
+        ruta = ruta.replace('\\', '/');
+        int pos = ruta.lastIndexOf('/');
+        return (pos >= 0) ? ruta.substring(pos + 1) : ruta;
+    }
+
+    static String buscarPorNombreDesde(String base, String fileName, int maxDepth) {
+        if (base == null || fileName == null) return null;
+
+        File dir = new File(base);
+
+        // Probamos en base y subiendo padres
+        for (int up = 0; up < 6 && dir != null; up++) {
+            String encontrado = buscarRec(dir, fileName, 0, maxDepth);
+            if (encontrado != null) return encontrado;
+            dir = dir.getParentFile();
+        }
+        return null;
+    }
+
+    static String buscarRec(File dir, String fileName, int depth, int maxDepth) {
+        if (dir == null || !dir.exists() || !dir.isDirectory()) return null;
+        if (depth > maxDepth) return null;
+
+        File[] lista = dir.listFiles();
+        if (lista == null) return null;
+
+        for (File f : lista) {
+            if (f.isFile() && f.getName().equalsIgnoreCase(fileName)) {
+                try {
+                    return f.getCanonicalPath();
+                } catch (Exception e) {
+                    return f.getAbsolutePath();
+                }
+            }
+        }
+
+        for (File f : lista) {
+            if (f.isDirectory()) {
+                String n = f.getName().toLowerCase();
+                if (n.equals(".git") || n.equals("bin") || n.equals("out") || n.equals("target") || n.equals(".vscode")) {
+                    continue;
+                }
+                String res = buscarRec(f, fileName, depth + 1, maxDepth);
+                if (res != null) return res;
+            }
+        }
+
+        return null;
+    }
 }
 
-private static String resolverRuta(String ruta) {
-    // Intenta desde la raíz del proyecto
-    String r1 = rutaValida(ruta);
-    if (r1 != null) return r1;
-
-    // Intenta si el programa se ejecuta desde /bin
-    String r2 = rutaValida("../" + ruta);
-    if (r2 != null) return r2;
-
-    return ruta;
-}
-
-}
